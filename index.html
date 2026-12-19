@@ -3,328 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ilm al-Tafsir: Lesson 1</title>
+<title>Lessons</title>
 <link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;500;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#fdfdfb; --ink:#17120f; --ink-2:#5d544d; --ink-3:#8f857c; --rule:#d9d3cb; --hover:#f4f1ec;
-  --rubric:#b0201a; --rubric-wash:#fbeeec;
-  --desk:#211916; --desk-ink:#f3ece4; --desk-ink-2:#bcaea3; --desk-ink-3:#93847a; --desk-rule:#3d302a; --desk-rubric:#ee7468; --tooling:rgba(243,236,228,.055);
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px;
+  --rubric:#b0201a;
+  --desk:#211916; --desk-ink:#f3ece4; --desk-ink-2:#bcaea3; --tooling:rgba(243,236,228,.055);
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:72px;
   --ease:cubic-bezier(.16,1,.3,1); --hand:"Aref Ruqaa","Scheherazade New",serif;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--desk);color:var(--ink);font:400 17px/1.55 "Gentium Book Plus",Georgia,serif;display:grid;grid-template-columns:296px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+html{min-height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--desk);color:var(--ink);font:400 17px/1.55 "Gentium Book Plus",Georgia,serif;display:grid;grid-template-columns:296px minmax(0,1fr)}
 ::selection{background:var(--rubric);color:#fff}
-:focus-visible{outline:2px solid var(--rubric);outline-offset:2px}
-.contents :focus-visible{outline-color:var(--desk-rubric)}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--rubric);outline-offset:3px}
 .ar{font-family:"Scheherazade New","Geeza Pro",serif;direction:rtl;unicode-bidi:isolate}
-[hidden]{display:none!important}
 
-/* calligraphy pressed into the binding: tone on tone, never behind the reading page */
+/* calligraphy pressed into the binding, never behind the reading page */
 .tooling{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
-.tooling span{position:absolute;left:-150px;top:54%;transform:translateY(-50%);font-family:var(--hand);font-size:520px;line-height:1.2;white-space:nowrap;color:var(--tooling);direction:rtl}
+.tooling span{position:absolute;left:-90px;top:56%;transform:translateY(-50%);font-family:var(--hand);font-size:520px;line-height:1.2;white-space:nowrap;color:var(--tooling);direction:rtl}
 
-/* contents, on the binding */
-.contents{position:relative;z-index:1;grid-row:1 / 3;padding:var(--s6) var(--s5);overflow-y:auto;color:var(--desk-ink);scrollbar-width:thin;scrollbar-color:var(--desk-rule) transparent}
-.contents .name{display:block;font-family:var(--hand);font-size:58px;line-height:1.25;direction:rtl;text-align:left;margin:0 0 var(--s3)}
-.contents h1{font-size:21px;line-height:1.25;margin:0;font-weight:700}
-.contents .by{margin:var(--s1) 0 var(--s5);color:var(--desk-ink-2);font-size:16px;font-style:italic}
-.toc-toggle{display:none}
-.toc{list-style:none;margin:0;padding:0}
-.toc button{display:flex;align-items:baseline;gap:var(--s2);width:100%;padding:5px 0;font-size:16px;line-height:1.35;color:var(--desk-ink-2);transition:color .18s var(--ease)}
-.toc button:hover{color:var(--desk-ink)}
-.toc .dots{flex:1;border-bottom:1px dotted var(--desk-ink-3);transform:translateY(-4px);min-width:12px}
-.toc .at{font-variant-numeric:tabular-nums}
-.toc .past button{color:var(--desk-ink-3)}
-.toc .now button{color:var(--desk-rubric);font-weight:700}
+.binding{position:relative;z-index:1;padding:var(--s6) var(--s5);color:var(--desk-ink)}
+.binding .name{display:block;font-family:var(--hand);font-size:58px;line-height:1.25;direction:rtl;text-align:left;margin:0 0 var(--s3)}
+.binding h1{font-size:21px;line-height:1.25;margin:0;font-weight:700}
+.binding p{margin:var(--s2) 0 0;color:var(--desk-ink-2);font-size:16px;max-width:26ch}
 
-/* the page */
-.page{position:relative;z-index:1;background:var(--paper);margin:var(--s6) var(--s6) 0 0;padding:var(--s5) var(--s7) var(--s7);overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) 216px;column-gap:var(--s7);align-content:start;scrollbar-width:thin;scrollbar-color:var(--ink-3) transparent}
-.running{grid-column:1 / 3;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);border-bottom:1px solid var(--ink);padding-bottom:var(--s2);margin-bottom:var(--s5);font-size:15px;color:var(--ink-2)}
-.running .ar{font-size:19px;color:var(--ink);white-space:nowrap}
+.page{position:relative;z-index:1;background:var(--paper);margin:var(--s6) var(--s6) var(--s6) 0;padding:var(--s5) var(--s7) var(--s8)}
+.running{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);border-bottom:1px solid var(--ink);padding-bottom:var(--s2);margin-bottom:var(--s7);font-size:15px;color:var(--ink-2)}
+.running .ar{font-size:19px;color:var(--ink)}
 
-/* the matn in its ruled frame, above the commentary */
-.stick{grid-column:1 / 3;position:sticky;top:calc(-1 * var(--s5) + 10px);z-index:2;background:var(--paper);margin-bottom:var(--s5);padding-top:4px}
-.stick::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:40px;background:var(--paper)}
-.stick::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--paper),rgba(253,253,251,0));pointer-events:none}
-.matn{position:relative;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:var(--s3) var(--s6);margin:0 4px 4px;text-align:center}
-.matn .lines button{display:none;width:100%;text-align:center;font-size:25px;line-height:1.9;color:var(--ink-3);border-radius:2px;transition:color .42s var(--ease),font-size .42s var(--ease)}
-.matn .lines button.win{display:block}
-.matn .lines button:hover{color:var(--ink)}
-.matn .lines button.seen{color:var(--ink-2)}
-.matn .lines button.head{font-weight:700}
-.matn .lines button.now{color:var(--ink);font-size:33px;font-weight:500}
-.matn .lines button.now.head{font-weight:700}
-.matn mark{background:none;color:var(--rubric);font-weight:700}
-.matn.all .lines{max-height:46vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ink-3) transparent}
-.matn.all .lines button{display:block}
-.matn.all .lines button.now{font-size:27px}
-.all-toggle{position:absolute;right:var(--s2);bottom:2px;font-size:14px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:3px}
-.all-toggle:hover{color:var(--ink)}
-
-/* the commentary */
-.sharh{min-width:0}
-.notice{border:1px solid var(--ink);padding:var(--s3) var(--s4);margin:var(--s4) 4px 0;font-size:16px}
-.notice b{display:block}
-.kids{display:block}
-.n{opacity:0;transform:translateY(6px);transition:opacity .42s var(--ease),transform .42s var(--ease)}
-.n.in{opacity:1;transform:none}
-.n > button{display:block;width:100%;border-radius:2px;transition:background .18s var(--ease)}
-.n > button:hover{background:var(--hover)}
-.n.on > button{background:var(--rubric-wash)}
-.n .a{display:inline-block;font-size:29px;line-height:1.4;font-weight:700;margin:0 var(--s3) 0 0;vertical-align:baseline}
-.n.on > button > .a{color:var(--rubric)}
-.n .a.block{display:block;margin:var(--s1) 0 0;text-align:right;font-weight:500;font-size:28px;line-height:1.8}
-.n .note{display:block;font-size:16px;color:var(--ink-2);font-style:italic;margin-top:2px}
-.n .num{font-weight:700;margin-right:var(--s2);font-variant-numeric:tabular-nums}
-.d0{margin-top:var(--s5)}
-.d0:first-child{margin-top:0}
-.d0 > button{font-size:25px;line-height:1.25;font-weight:700;padding:var(--s2) var(--s4);margin:0 calc(-1 * var(--s4));width:calc(100% + 2 * var(--s4));text-wrap:balance}
-.d0 > button .note{font-weight:400;font-size:17px;line-height:1.5}
-.d0 > .kids{margin-top:var(--s2)}
-.d1 > button{font-size:19px;padding:var(--s3) var(--s4);margin:0 calc(-1 * var(--s4));width:calc(100% + 2 * var(--s4))}
-.d2 > button, .d3 > button{font-size:17px;padding:var(--s2) var(--s4) var(--s2) var(--s6);margin:0 calc(-1 * var(--s4));width:calc(100% + 2 * var(--s4));text-indent:-18px}
-.d2 > button::before, .d3 > button::before{content:"\2013";color:var(--rubric);display:inline-block;width:18px;text-indent:0}
-.d2 > button > *, .d3 > button > *{text-indent:0}
-.d3 > button{padding-left:var(--s7)}
-.d2 .a, .d3 .a{font-size:24px}
-.cols > .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:var(--s6)}
-.cols > .kids > .n{border-top:1px solid var(--ink);padding-top:var(--s2);margin-top:var(--s3)}
-.n.stat > button > b{font-size:34px;line-height:1;color:var(--rubric);font-weight:700;margin-right:var(--s2);font-variant-numeric:tabular-nums}
-.n.wrong > button > .t{text-decoration:line-through;text-decoration-color:var(--rubric);text-decoration-thickness:1px;color:var(--ink-2)}
-.n.term > button{font-style:italic}
-
-/* margin: quick check and terms, in the outer margin like a hashiya */
-.margin{font-size:15px;line-height:1.45;color:var(--ink-2);border-left:1px solid var(--rule);padding-left:var(--s4);align-self:start;min-width:0;position:sticky;top:calc(var(--stick-h, 190px) + 2px);max-height:calc(100vh - var(--stick-h, 190px) - 150px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-.margin h2{font-size:15px;font-weight:700;color:var(--ink);margin:0 0 var(--s3)}
-.margin .quiz:not([hidden]) + section{margin-top:var(--s5);padding-top:var(--s4);border-top:1px solid var(--rule)}
-.term{display:block;width:100%;margin:0 0 var(--s4)}
-.term .ar{display:block;font-size:22px;line-height:1.4;color:var(--ink);text-align:right}
-.term i{display:block;color:var(--ink-3)}
-.term:hover .ar{color:var(--rubric)}
-.empty{margin:0;font-style:italic}
-.quiz p{margin:0 0 var(--s3);color:var(--ink);font-size:16px}
-.quiz p .ar{font-size:22px}
-.quiz .opt{display:block;width:100%;padding:var(--s2) var(--s3);margin:0 0 var(--s2);border:1px solid var(--rule);border-radius:2px;color:var(--ink);font-size:15px;transition:border-color .18s var(--ease)}
-.quiz .opt:hover{border-color:var(--ink)}
-.quiz .opt.right{border-color:var(--ink);font-weight:700}
-.quiz .opt.wrong{border-color:var(--rubric);color:var(--ink-2);text-decoration:line-through;text-decoration-color:var(--rubric)}
-.quiz .fb{min-height:22px;color:var(--ink)}
-.quiz .again{text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:3px}
-
-/* transport, at the foot of the page */
-.transport{position:relative;z-index:1;grid-column:2;background:var(--paper);margin-right:var(--s6);border-top:1px solid var(--ink);padding:var(--s3) var(--s7);display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto auto;gap:var(--s4);align-items:center;font-size:16px}
-.play{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:transform .18s var(--ease)}
-.play:active{transform:scale(.95)}
-.play svg{width:17px;height:17px;fill:currentColor}
-.skip{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);border-radius:50%;transition:background .18s var(--ease)}
-.skip:hover{background:var(--hover)}
-.skip:active{transform:scale(.95)}
-.skip svg{width:30px;height:30px}
-.line{position:relative;height:28px;cursor:pointer;margin:0 var(--s2)}
-.line::before{content:"";position:absolute;left:0;right:0;top:13px;height:1px;background:var(--ink-3)}
-.line .fill{position:absolute;left:0;top:12px;height:3px;background:var(--rubric);width:0}
-.line .tick{position:absolute;top:9px;width:1px;height:9px;background:var(--ink-2)}
-.time{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
-.time b{color:var(--ink);font-weight:700}
-.speed{color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--ink-3);text-underline-offset:3px;white-space:nowrap;min-width:76px;text-align:right}
-.speed:hover{color:var(--ink)}
+.books{list-style:none;margin:0;padding:0;max-width:760px}
+.book{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--s6);align-items:baseline;padding:0 0 var(--s6);margin:0 0 var(--s6);border-bottom:1px solid var(--rule)}
+.book:last-child{border-bottom:0;margin-bottom:0}
+.book h2{grid-column:1;font-size:28px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.005em}
+.book .title-ar{grid-column:2;grid-row:1;font-size:34px;line-height:1.3;color:var(--ink)}
+.book .by{grid-column:1 / 3;margin:var(--s1) 0 var(--s4);color:var(--ink-2);font-style:italic}
+.lessons{grid-column:1 / 3;list-style:none;margin:0;padding:0}
+.lessons a{display:flex;align-items:baseline;gap:var(--s2);padding:10px var(--s2);margin:0 calc(-1 * var(--s2));color:var(--ink);text-decoration:none;transition:background-color .18s var(--ease),color .18s var(--ease)}
+.lessons a:hover{background:var(--hover);color:var(--rubric)}
+.lessons .n{font-variant-numeric:tabular-nums;color:var(--rubric);min-width:1.4em}
+.lessons .dots{flex:1;border-bottom:1px dotted var(--ink-3);transform:translateY(-4px);min-width:16px}
+.lessons .len{font-variant-numeric:tabular-nums;color:var(--ink-2)}
 
 @media (max-width:860px){
-  html,body{height:auto}
-  body{display:block;background:var(--paper);padding-bottom:104px}
-  .tooling{position:absolute;height:150px}
+  body{display:block}
+  .tooling{position:absolute;height:170px}
   .tooling span{font-size:230px;left:auto;right:-40px;top:50%}
-  .contents{padding:var(--s5) var(--s4) var(--s4);background:var(--desk);overflow:hidden}
-  .contents .name{font-size:40px;margin-bottom:var(--s1)}
-  .contents .by{margin-bottom:var(--s3)}
-  .toc-toggle{display:inline-block;color:var(--desk-ink);font-size:16px;text-decoration:underline;text-decoration-color:var(--desk-ink-3);text-underline-offset:3px;padding:var(--s1) 0}
-  .toc{display:none;margin-top:var(--s3)}
-  .contents.open .toc{display:block}
-  .toc button{padding:8px 0}
-  .page{margin:0;padding:var(--s4) var(--s4) var(--s6);display:block;overflow:visible}
-  .running{font-size:14px;margin-bottom:var(--s4)}
-  .stick{top:0;padding-top:8px}
-  .matn{padding:var(--s2) var(--s3) var(--s4)}
-  .matn .lines button{font-size:19px;line-height:1.8}
-  .matn .lines button.now{font-size:25px}
-  .matn .lines:has(.now) button.win:not(.now){display:none}
-  .matn.all .lines button{display:block!important}
-  .matn.all .lines{max-height:50vh}
-  .d0 > button{font-size:22px}
-  .n .a{display:block;margin:0;text-align:right}
-  .margin{position:static;max-height:none;overflow:visible;border-left:0;border-top:1px solid var(--rule);padding:var(--s4) 0 0;margin-top:var(--s6)}
-  .transport{position:fixed;left:0;right:0;bottom:0;margin:0;grid-template-columns:auto auto auto 1fr auto;padding:var(--s2) var(--s4) var(--s3);gap:var(--s2) var(--s3)}
-  .line{grid-column:1 / 6;grid-row:1;margin:0}
-  .time{text-align:right;font-size:15px}
-  .speed{min-width:0;font-size:15px}
+  .binding{padding:var(--s5) var(--s4) var(--s4)}
+  .binding .name{font-size:40px;margin-bottom:var(--s1)}
+  .page{margin:0;padding:var(--s4) var(--s4) var(--s7)}
+  .running{margin-bottom:var(--s5)}
+  .book{column-gap:var(--s4)}
+  .book h2{font-size:23px}
+  .book .title-ar{font-size:27px}
+  .lessons a{padding:12px var(--s2)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="tooling" aria-hidden="true"><span>عِلْمُ التَّفْسِير</span></div>
+<div class="tooling" aria-hidden="true"><span>الدُّرُوس</span></div>
 
-<nav class="contents" id="contents" aria-label="Contents">
-  <span class="name" lang="ar">عِلْمُ التَّفْسِير</span>
-  <h1 id="title"></h1>
-  <p class="by" id="subtitle"></p>
-  <button class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">Contents</button>
-  <ol class="toc" id="toc"></ol>
-</nav>
+<header class="binding">
+  <span class="name" lang="ar">الدُّرُوس</span>
+  <h1>Lessons</h1>
+  <p>Recorded classes, with the text on screen as it is explained.</p>
+</header>
 
-<main class="page" id="page">
-  <div class="running"><span id="sceneTitle"></span><span class="ar" lang="ar">علم التفسير من النقاية</span></div>
+<main class="page">
+  <div class="running"><span>Books</span><span class="ar" lang="ar">الكتب</span></div>
 
-  <div class="stick" id="stick">
-    <section class="matn" id="matnBox" aria-label="The text of the book">
-      <div class="lines" id="matn"></div>
-      <button class="all-toggle" id="allToggle" aria-pressed="false">All lines</button>
-    </section>
-    <div class="notice" id="unclear" role="status" hidden><b>The recording is unclear here</b>Nothing is shown for this part. The audio keeps playing.</div>
-  </div>
-
-  <section class="sharh" aria-label="The explanation">
-    <div id="nodes"></div>
-  </section>
-
-  <aside class="margin" aria-label="Quick check and terms">
-    <section class="quiz" id="quiz" hidden><h2>Quick check</h2><div id="quizBody"></div></section>
-    <section><h2>Terms so far</h2><div id="gloss"><p class="empty" id="glossEmpty">Terms appear here as they come up.</p></div></section>
-  </aside>
+  <ol class="books">
+    <li class="book">
+      <h2>Ilm al-Tafsir</h2>
+      <span class="title-ar ar" lang="ar">علم التفسير</span>
+      <p class="by">al-Suyuti, from al-Nuqayah</p>
+      <ol class="lessons">
+        <li><a href="tafsir/1/"><span class="n">1</span><span class="t">The Quran, the surah and the ayah. Makki and Madani</span><span class="dots"></span><span class="len">48:55</span></a></li>
+      </ol>
+    </li>
+    <li class="book">
+      <h2>al-Ajurrumiyyah</h2>
+      <span class="title-ar ar" lang="ar">متن الآجرومية</span>
+      <p class="by">Ibn Ajurrum</p>
+      <ol class="lessons">
+        <li><a href="ajurrumiyyah/1/"><span class="n">1</span><span class="t">What nahw is, kalam and its four conditions, the three parts of speech</span><span class="dots"></span><span class="len">51:23</span></a></li>
+      </ol>
+    </li>
+  </ol>
 </main>
-
-<footer class="transport">
-  <button class="play" id="play" aria-label="Play">
-    <svg viewBox="0 0 24 24" id="icoPlay"><path d="M7 4v16l13-8z"/></svg>
-    <svg viewBox="0 0 24 24" id="icoPause" hidden><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-  </button>
-  <button class="skip" id="back" aria-label="Back 10 seconds" title="Back 10 seconds">
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 9.5A10 10 0 1 1 6 16.5"/><path d="M9.6 4.6v5.2h5.2"/><text x="16" y="20.6" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Gentium Book Plus,Georgia,serif" fill="currentColor" stroke="none">10</text></svg>
-  </button>
-  <button class="skip" id="fwd" aria-label="Forward 10 seconds" title="Forward 10 seconds">
-    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22.8 9.5A10 10 0 1 0 26 16.5"/><path d="M22.4 4.6v5.2h-5.2"/><text x="16" y="20.6" text-anchor="middle" font-size="9.5" font-weight="700" font-family="Gentium Book Plus,Georgia,serif" fill="currentColor" stroke="none">10</text></svg>
-  </button>
-  <div class="line" id="bar" role="slider" aria-label="Position in the lesson" tabindex="0" aria-valuemin="0" aria-valuenow="0"><div class="fill" id="fill"></div></div>
-  <div class="time" id="time"></div>
-  <button class="speed" id="speed" aria-label="Playback speed">Speed 1x</button>
-</footer>
-<audio id="a" preload="auto"></audio>
-
-<script src="lesson.js"></script>
-<script>
-const L = window.LESSON, a = document.getElementById('a'), $ = id => document.getElementById(id);
-const DUR = L.duration;
-const fmt = s => { s = Math.max(0, s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = String(Math.floor(s%60)).padStart(2,'0'); return h ? h+':'+String(m).padStart(2,'0')+':'+x : m+':'+x; };
-const inRange = (rs, t) => (rs||[]).some(([s,e]) => t >= s && t < e);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('title').textContent = L.title; $('subtitle').textContent = L.subtitle || ''; document.title = L.title;
-a.src = L.audio;
-if (location.protocol.startsWith('http')) fetch(L.audio).then(r => r.blob()).then(b => { const t = a.currentTime, playing = !a.paused; a.src = URL.createObjectURL(b); a.currentTime = t; if (playing) a.play(); }).catch(() => {});
-function seek(t){ a.currentTime = Math.max(0, Math.min(DUR - 0.2, t)); a.play(); }
-
-/* contents */
-const tocEls = L.chapters.map(c => { const li = document.createElement('li'), b = document.createElement('button');
-  b.innerHTML = `<span class="t">${esc(c.title)}</span><span class="dots"></span><span class="at">${fmt(c.t)}</span>`; b.onclick = () => { seek(c.t); $('contents').classList.remove('open'); $('tocToggle').setAttribute('aria-expanded','false'); };
-  li.appendChild(b); $('toc').appendChild(li);
-  const k = document.createElement('div'); k.className = 'tick'; k.style.left = (c.t/DUR*100)+'%'; $('bar').appendChild(k); return li; });
-$('tocToggle').onclick = () => { const o = $('contents').classList.toggle('open'); $('tocToggle').setAttribute('aria-expanded', o); };
-
-/* the matn: every line the lesson covers, text straight from the proofread book */
-const matnEls = L.matn.map(m => { const b = document.createElement('button'); b.className = 'ar' + (m.head ? ' head' : ''); b.lang = 'ar'; b.textContent = m.text; b.onclick = () => seek(m.seek); $('matn').appendChild(b); return b; });
-const matnMark = L.matn.map(() => '');
-$('allToggle').onclick = () => { const o = $('matnBox').classList.toggle('all'); $('allToggle').setAttribute('aria-pressed', o); $('allToggle').textContent = o ? 'Current line only' : 'All lines'; if (o) { const n = $('matn').querySelector('.now') || $('matn').querySelector('.win'); if (n) n.scrollIntoView({block:'center'}); } };
-
-/* terms, newest first */
-const terms = []; L.scenes.forEach(s => (s.terms||[]).forEach(t => terms.push(t))); terms.sort((x,y) => y.at - x.at);
-const glossEls = terms.map(t => { const b = document.createElement('button'); b.className = 'term'; b.hidden = true;
-  b.innerHTML = `<span class="ar" lang="ar">${esc(t.ar)}</span>${t.tr ? `<i>${esc(t.tr)}</i>` : ''}<span>${esc(t.en)}</span>`; b.onclick = () => seek(t.at); $('gloss').appendChild(b); return b; });
-
-/* quick check: the most recent one stays until the next comes up */
-const quizzes = L.scenes.filter(s => s.quiz).map(s => s.quiz).sort((x,y) => x.at - y.at); let curQuiz = null;
-function showQuiz(q){
-  curQuiz = q; $('quizBody').innerHTML = ''; $('quiz').hidden = !q; if (!q) return;
-  const p = document.createElement('p'); p.innerHTML = esc(q.q) + (q.ar ? ` <span class="ar" lang="ar">${esc(q.ar)}</span>` : ''); $('quizBody').appendChild(p);
-  const fb = document.createElement('div'); fb.className = 'fb';
-  q.options.forEach((o,i) => { const b = document.createElement('button'); b.className = 'opt'; b.textContent = o; b.onclick = () => { const ok = i === q.answer; b.classList.add(ok ? 'right' : 'wrong');
-    fb.textContent = ok ? 'Correct. ' : 'Not that one. '; const r = document.createElement('button'); r.className = 'again'; r.textContent = 'Hear that part again'; r.onclick = () => seek(q.seek); fb.appendChild(r); }; $('quizBody').appendChild(b); });
-  $('quizBody').appendChild(fb);
-}
-
-/* the commentary: one nested outline renders every scene */
-let cur = null, nodeEls = [], lastNode = null;
-function build(node, depth, parent){
-  const d = document.createElement('div'); d.className = 'n d'+Math.min(depth,3) + (node.kind ? ' '+node.kind : '') + (node.layout === 'cols' ? ' cols' : '');
-  const b = document.createElement('button'); let h = '';
-  if (node.num) h += `<span class="num">${esc(node.num)}</span>`;
-  if (node.kind === 'stat' && node.stat) h += `<b>${esc(node.stat)}</b>`;
-  if (node.ar && !node.arBlock) h += `<span class="ar a" lang="ar">${esc(node.ar)}</span>`;
-  if (node.text) h += `<span class="t">${esc(node.text)}</span>`;
-  if (node.ar && node.arBlock) h += `<span class="ar a block" lang="ar">${esc(node.ar)}</span>`;
-  if (node.note) h += `<span class="note">${esc(node.note)}</span>`;
-  b.innerHTML = h; b.onclick = () => seek(node.seek != null ? node.seek : node.at);
-  d.appendChild(b); nodeEls.push([d, node]);
-  if (node.kids && node.kids.length){ const k = document.createElement('div'); k.className = 'kids'; node.kids.forEach(c => build(c, depth+1, k)); d.appendChild(k); }
-  parent.appendChild(d);
-}
-function show(scene){
-  cur = scene; nodeEls = []; lastNode = null; $('nodes').innerHTML = '';
-  $('sceneTitle').textContent = scene.title;
-  (scene.nodes||[]).forEach(n => build(n, 0, $('nodes')));
-  const scroller = getComputedStyle($('page')).overflowY === 'visible' ? null : $('page'); if (scroller) scroller.scrollTop = 0;
-}
-function follow(el){
-  const b = el.firstElementChild, r = b.getBoundingClientRect(), paged = getComputedStyle($('page')).overflowY !== 'visible';
-  const top = $('stick').getBoundingClientRect().bottom + 12, bottom = paged ? $('page').getBoundingClientRect().bottom - 24 : innerHeight - 120;
-  if (r.bottom > bottom || r.top < top){ const dy = r.top - top - (bottom - top) * 0.25; (paged ? $('page') : window).scrollBy({top: dy, behavior: 'smooth'}); }
-}
-function render(){
-  const t = a.currentTime;
-  const sc = L.scenes.find(s => t >= s.start && t < s.end) || (t >= DUR - 0.5 ? L.scenes[L.scenes.length-1] : L.scenes[0]);
-  if (sc !== cur) show(sc);
-  let focus = null, lastIn = null; const onAr = [];
-  nodeEls.forEach(([el,n]) => { const vis = t >= n.at, on = inRange(n.on, t); el.classList.toggle('in', vis); el.classList.toggle('on', on); if (on){ focus = el; if (n.ar) onAr.push(n.ar); } if (vis) lastIn = el; });
-  focus = focus || lastIn;
-  if (focus && focus !== lastNode){ lastNode = focus; follow(focus); }
-
-  /* matn window: the line being explained, with the one before and after; the word being explained in red */
-  const act = []; let seen = -1;
-  L.matn.forEach((m,i) => { if (inRange(m.on, t)) act.push(i); if ((m.on||[]).some(([s]) => t >= s)) seen = i; });
-  const lo = act.length ? act[0] - 1 : Math.max(seen, 0), hi = act.length ? act[act.length-1] + 1 : Math.max(seen, 0) + 1;
-  L.matn.forEach((m,i) => { const el = matnEls[i], now = act.includes(i);
-    el.classList.toggle('win', i >= lo && i <= hi); el.classList.toggle('now', now); el.classList.toggle('seen', i <= seen);
-    let html = esc(m.text);
-    if (now) for (const w of onAr){ const j = m.text.indexOf(w); if (j >= 0 && w.length < m.text.length){ html = esc(m.text.slice(0,j)) + '<mark>' + esc(w) + '</mark>' + esc(m.text.slice(j + w.length)); break; } }
-    if (html !== matnMark[i]){ matnMark[i] = html; el.innerHTML = html; } });
-
-  let ci = -1; L.chapters.forEach((c,i) => { if (t >= c.t) ci = i; });
-  tocEls.forEach((li,i) => { li.classList.toggle('now', i === ci); li.classList.toggle('past', i < ci); li.firstElementChild.toggleAttribute('aria-current', i === ci); });
-  let any = false; terms.forEach((tm,i) => { const vis = t >= tm.at; glossEls[i].hidden = !vis; any = any || vis; }); $('glossEmpty').hidden = any;
-  $('unclear').hidden = !inRange(L.unclear, t);
-  let q = null; quizzes.forEach(x => { if (t >= x.at) q = x; }); if (q !== curQuiz) showQuiz(q);
-  $('fill').style.width = (t/DUR*100)+'%'; $('time').innerHTML = '<b>'+fmt(t)+'</b> of '+fmt(DUR); $('bar').setAttribute('aria-valuenow', Math.round(t)); $('bar').setAttribute('aria-valuetext', fmt(t)+' of '+fmt(DUR));
-}
-$('bar').setAttribute('aria-valuemax', Math.round(DUR));
-a.addEventListener('timeupdate', render); a.addEventListener('seeked', () => { lastNode = null; render(); });
-(function loop(){ if (!a.paused) render(); requestAnimationFrame(loop); })();
-function sync(){ $('icoPlay').toggleAttribute('hidden', !a.paused); $('icoPause').toggleAttribute('hidden', a.paused); $('play').setAttribute('aria-label', a.paused ? 'Play' : 'Pause'); }
-$('play').onclick = () => a.paused ? a.play() : a.pause(); a.addEventListener('play', sync); a.addEventListener('pause', sync);
-const skip = d => { a.currentTime = Math.max(0, Math.min(DUR - 0.2, a.currentTime + d)); };
-$('back').onclick = () => skip(-10); $('fwd').onclick = () => skip(10);
-$('bar').addEventListener('click', e => { const r = $('bar').getBoundingClientRect(); a.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left)/r.width)) * DUR; });
-const speeds = [1, 1.25, 1.5, 0.75]; let si = 0; $('speed').onclick = () => { si = (si+1) % speeds.length; a.playbackRate = speeds[si]; $('speed').textContent = 'Speed '+speeds[si]+'x'; };
-document.addEventListener('keydown', e => {
-  if (e.code === 'Space' && e.target.tagName !== 'BUTTON'){ e.preventDefault(); $('play').click(); }
-  if (e.key === 'ArrowLeft'){ e.preventDefault(); skip(-10); }
-  if (e.key === 'ArrowRight'){ e.preventDefault(); skip(10); }
-});
-/* a link can open at a moment: index.html#t=745 */
-const h0 = /[#&]t=(\d+(?:\.\d+)?)/.exec(location.hash); if (h0) a.currentTime = Math.min(DUR - 1, +h0[1]);
-new ResizeObserver(() => document.documentElement.style.setProperty('--stick-h', $('stick').offsetHeight + 'px')).observe($('stick'));
-render();
-</script>
 </body>
 </html>
